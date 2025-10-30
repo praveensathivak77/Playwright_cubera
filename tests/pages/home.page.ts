@@ -53,5 +53,29 @@ export class HomePage {
     await this.page.click('li#menu-item-1592 > a.menu-link');
     console.log('✅ Hovered & clicked About');
     await this.page.waitForTimeout(1000);
+
+    // --- VISIT BUTTON ---
+    const visitButton = this.page.locator('.ast-custom-button');
+    if (await visitButton.isVisible()) {
+      await visitButton.click();
+      console.log('✅ Clicked Visit button (.ast-custom-button)');
+    } else {
+      console.warn('⚠️ Visit button not visible!');
+      return;
+    }
+
+    // --- ASSERTION: Verify "Get in touch with us" text ---
+    await expect(
+      this.page.locator('text=Get in touch with us')
+    ).toBeVisible({ timeout: 10000 });
+    console.log('✅ Verified "Get in touch with us" section is visible');
+
+    // --- ACTION: Visit element with class="e-con-inner" ---
+    const eConInner = this.page.locator('.e-con-inner');
+    await eConInner.first().scrollIntoViewIfNeeded();
+    await eConInner.first().click({ force: true });
+    console.log('✅ Clicked inside .e-con-inner section');
+
+    await this.page.waitForTimeout(2000);
   }
 }
